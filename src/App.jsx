@@ -1,39 +1,25 @@
-import React, { useState } from "react";
+import React from "react";
+import "./index.css";
 import "./App.css";
 
-function App() {
-  const students = ["Alice", "Bob", "Charlie", "David", "Emma"];
-
-  const [presentStudents, setPresentStudents] = useState([]);
-
-  const handleCheckboxChange = (student) => {
-    if (presentStudents.includes(student)) {
-      setPresentStudents(presentStudents.filter((name) => name !== student));
-    } else {
-      setPresentStudents([...presentStudents, student]);
-    }
-  };
-
+function UserCard({ name, age, bio }) {
   return (
-    <div className="container">
-      <h1>Attendance Tracker</h1>
-      <ul className="student-list">
-        {students.map((student) => (
-          <li key={student} className="student-item">
-            <label>
-              <input
-                type="checkbox"
-                checked={presentStudents.includes(student)}
-                onChange={() => handleCheckboxChange(student)}
-              />
-              {student}
-            </label>
-          </li>
-        ))}
-      </ul>
-      <div className="count">
-        Total Present: {presentStudents.length} / {students.length}
-      </div>
+    <div className="card">
+      <h2>{name}</h2>
+      <p className="age">Age: {age}</p>
+      <p>{bio}</p>
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <div>
+      <UserCard
+        name="John Doe"
+        age={30}
+        bio="A creative full-stack developer who loves solving problems with code."
+      />
     </div>
   );
 }
